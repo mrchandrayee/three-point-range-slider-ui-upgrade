@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive three-point range slider with Basic and Premium styles.">
+<title>3-Point Range Slider UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>3-POINT RANGE SLIDER<br>UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo">
+    <h2>BASIC 3-POINT SLIDER</h2>
+    <div class="slider-card basic-card">
+      <div class="point-labels"><span>Low</span><span>Medium</span><span>High</span></div>
+      <div class="slider" id="basic-slider" data-variant="basic" role="group" aria-label="Basic three point range slider">
+        <div class="track"></div><div class="range-fill"></div>
+        <button class="thumb" data-index="0" role="slider" aria-label="Low value" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"></button>
+        <button class="thumb" data-index="1" role="slider" aria-label="Medium value" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+        <button class="thumb" data-index="2" role="slider" aria-label="High value" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"></button>
+      </div>
+      <div class="value-row"><output>25</output><output>50</output><output>75</output></div>
+    </div>
+  </section>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM 3-POINT SLIDER</h2>
+    <div class="slider-card premium-card">
+      <div class="bubble-row"><output>25</output><output>50</output><output>75</output></div>
+      <div class="slider" id="premium-slider" data-variant="premium" role="group" aria-label="Premium three point range slider">
+        <div class="track"></div><div class="range-fill"></div>
+        <button class="thumb" data-index="0" role="slider" aria-label="Low value" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"></button>
+        <button class="thumb" data-index="1" role="slider" aria-label="Medium value" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+        <button class="thumb" data-index="2" role="slider" aria-label="High value" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"></button>
+      </div>
+      <div class="point-labels"><span>Low</span><span>Medium</span><span>High</span></div>
+      <div class="value-row"><output>25</output><output>50</output><output>75</output></div>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript code preview">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header><pre><code>&lt;div class="slider"&gt;
+  &lt;div class="track"&gt;&lt;/div&gt;
+  &lt;div class="range-fill"&gt;&lt;/div&gt;
+  &lt;button class="thumb" data-index="0"
+    role="slider" aria-label="Low value"&gt;
+  &lt;/button&gt;
+  &lt;button class="thumb" data-index="1"
+    role="slider" aria-label="Medium value"&gt;
+  &lt;/button&gt;
+  &lt;button class="thumb" data-index="2"
+    role="slider" aria-label="High value"&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre></article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header><pre><code>.slider {
+  position: relative;
+  height: 24px;
+}
+.track, .range-fill {
+  position: absolute;
+  height: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.thumb {
+  position: absolute;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: white;
+  transform: translate(-50%, -50%);
+}</code></pre></article>
+    <article class="code-panel wide"><header><span class="dots"><i></i><i></i><i></i></span><b>JavaScript</b></header><pre><code>function updateSlider(values, index, nextValue) {
+  const min = index === 0 ? 0 : values[index - 1];
+  const max = index === 2 ? 100 : values[index + 1];
+  values[index] = Math.max(min, Math.min(max, nextValue));
+  renderSlider(values);
+}
+
+thumb.addEventListener("keydown", event =&gt; {
+  if (event.key === "ArrowRight") updateValue(1);
+  if (event.key === "ArrowLeft") updateValue(-1);
+});</code></pre></article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
